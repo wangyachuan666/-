@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace必须是Mapper接口的全类名（检查是否拼写错误） -->
+<mapper namespace="com.wyc.secondhandbooks.mapper.UserMapper">
+
+    <!-- 1. 插入-->
+    <insert id="adduser">
+        insert into user (username, password, create_time, status, role, nickname)
+        values (#{username}, #{password}, now(), 1, 1, #{nickname})
+
+    </insert>
+
+    <!-- 2. 修正查询语句 -->
+    <select id="selectByUsername" resultType="com.wyc.secondhandbooks.model.User">
+        <!-- resultType必须是实体类User，而非UserMapper接口 -->
+        SELECT * FROM user WHERE username = #{username}
+    </select>
+
+    <!-- 3. 修正根据ID查询 -->
+    <select id="selectById" resultType="com.wyc.secondhandbooks.model.User">
+        SELECT * FROM user WHERE id = #{id}
+    </select>
+
+</mapper>
